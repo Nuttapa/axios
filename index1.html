@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Exercises</title>
+<body>
+    <div>
+        <h1 id="product-container" >Hello, World!</h1>
+    </div>
+</body>
+<script>
+    //ข้อ 1 การจัดการสินค้าคงคลัง
+    const productContainer = document.createElement("div");
+  productContainer.id = "product-container";
+  document.body.appendChild(productContainer);
+
+  const products = [
+    { name: "Apple", price: 30, stock: 10 },
+    { name: "Banana", price: 20, stock: 0 },
+    { name: "Orange", price: 25, stock: 5 },
+    { name: "Grapes", price: 15, stock: 0 },
+    { name: "Mango", price: 40, stock: 2 }
+  ];
+
+  products.forEach(product => {
+    const p = document.createElement("p");
+    p.textContent = `${product.name} - $${product.price}`; // ✅ ใช้ backtick
+    if (product.stock === 0) {
+      p.textContent += " (สินค้าหมด)";
+      p.style.color = "red";
+    }
+    productContainer.appendChild(p);
+  });
+    //ข้อ 2 การสร้างแกลเลอรีภาพขนาดเล็ก (Thumbnail)
+  const imageUrls = [
+    "https://placekitten.com/200/200",
+    "https://placekitten.com/201/200",
+    "https://placekitten.com/202/200",
+    "https://placekitten.com/203/200"
+  ];
+
+  const gallery = document.getElementById("gallery");
+  const mainImage = document.getElementById("main-image");
+  mainImage.src = imageUrls[0];
+
+  imageUrls.forEach(url => {
+    const thumb = document.createElement("img");
+    thumb.src = url;
+    thumb.style.width = "50px";
+    thumb.style.margin = "5px";
+    thumb.style.cursor = "pointer";
+    thumb.addEventListener("click", () => {
+      mainImage.src = url;
+    });
+    gallery.appendChild(thumb);
+  });
+    //ข้อ 3 การแสดงผลหน้าเพจแบบมีเงื่อนไข
+  const userProfile = document.createElement("div");
+  userProfile.id = "user-profile";
+  userProfile.textContent = "Welcome back, User!";
+  document.body.appendChild(userProfile);
+
+  const guestMessage = document.createElement("div");
+  guestMessage.id = "guest-message";
+  guestMessage.textContent = "Please log in to see your profile.";
+  document.body.appendChild(guestMessage);
+
+  const isLoggedIn = true;
+
+  if (isLoggedIn) {
+    userProfile.style.display = "block";
+    guestMessage.style.display = "none";
+  } else {
+    userProfile.style.display = "none";
+    guestMessage.style.display = "block";
+  }
+
+</script>
+</html>

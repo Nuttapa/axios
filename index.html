@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <titile></titile>
+<body>
+   
+</body>
+</head>
+<script>
+    console.log("Hello, World!");  
+
+    let name = "Nuttapa";
+    let age = 19;
+    let isStudent = true;
+
+    const major = "Computer Science";
+    const start = 0.00;
+    const end = 100.00;
+
+    //ข้อ 1 คำนวณอายุ
+    const birthDate = 2006;
+    const currentYear = 2025;
+
+    const ageInYears = currentYear - birthDate;
+    console.log(`Age: ${ageInYears}`);
+
+    //ข้อ 2 ตรวจสอบคะแนน
+    const student={
+        name: "Nuttapa",
+        score: 85,
+        isPass: true,
+    }
+    console.log(student);
+    if (student.score >= 50) {
+        student.isPass = true;
+    } else {
+        student.isPass = false;
+    }
+    console.log(student);
+
+    //ข้อ 3 แสดงตัวเลขคู่
+    const numbers = [0,1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+    console.log(numbers[2]);
+    
+    for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] % 2 === 0) {
+            console.log(`Even number: ${numbers[i]}`);
+        }
+    }
+    
+    //ข้อ 4 การใช้ switch statement
+    const weather = "rainy";
+    switch (weather) {
+        case "hot":
+            console.log("It's a hot day!");
+            break;
+        case "rainy":
+            console.log("It's raining!");
+            break;
+        case "cold":
+            console.log("It's cold today");
+            break;
+        default:
+            console.log("Weather is unpredictable.");
+    }
+
+    //ข้อ 5 หาผลรวม Array
+    const numbersArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    let sum = 0;
+    for (let i = 0; i < numbersArray.length; i++) {
+        sum += numbersArray[i];
+    }
+    console.log(`Sum of array: ${sum}`);
+
+    //ข้อ 6 การคำนวณพื้นที่
+    
+    function calculateArea(width, height) {
+        return width * height;
+    }
+    let width = 5;
+    let height = 10;
+    let area = calculateArea(width, height);
+    console.log(`Area: ${area}`);
+
+    //ข้อ 7 การจัดการสินค้า
+    let products = [
+        { name: "Pen", price: 10, quantity: 2 },
+        { name: "Pencil", price: 5, quantity: 5 },
+        { name: "Book", price: 120, quantity: 3 },
+        { name: "Eraser", price: 5, quantity: 10 },
+        { name: "Ruler", price: 15, quantity: 4 }
+    ];
+    console.log("Products:");
+    products.push({ name: "Notebook", price: 30, quantity: 6 });
+    console.log(products);
+    products.pop();
+    console.log(products);
+
+    //ข้อ 8 การหาชื่อยาว
+    const names = ["Alice", "Bob", "Charlie", "David", "Eve"];
+    console.log("Names:");
+    const longNames = names.filter(name => name.length > 5);
+    console.log(longNames);
+
+    //ข้อ 9 การแปลงค่าเงิน
+    const prices = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+    const discountedPrices = prices.map(price => price * 0.9);
+    console.log(prices);
+    console.log(discountedPrices);
+    
+    //ข้อ 10 การคำนวณคะแนนเฉลี่ย
+    function getAverageScore(scores) {
+        const totalScore = scores.reduce((accumulator, currentScore) => {
+            return accumulator + currentScore;
+        }, 0);
+        const averageScore = totalScore / scores.length;
+        return averageScore;
+    }
+    const studentScores = [60, 73, 84, 96, 100, 85, 75, 95, 65, 55];
+    const average = getAverageScore(studentScores);
+    console.log(studentScores);
+    console.log(average);
+
+
+        
+    </script>     
+</html>

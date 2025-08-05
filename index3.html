@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA APOD Dashboard with Axios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #1f2833;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        h1 {
+            color: #66fcf1;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        button {
+            background-color: #45a29e;
+            color: #0b0c10;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background-color: #66fcf1;
+            transform: translateY(-2px);
+        }
+        #apod-content {
+            margin-top: 20px;
+            text-align: left;
+        }
+        #apod-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .title {
+            font-size: 1.8rem;
+            color: #c5c6c7;
+            margin-bottom: 10px;
+        }
+        .date {
+            font-size: 1rem;
+            color: #45a29e;
+            margin-bottom: 15px;
+        }
+        .explanation {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #a0a8b4;
+        }
+        .loader {
+            border: 5px solid #1f2833;
+            border-top: 5px solid #66fcf1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>ภาพดาราศาสตร์ประจำวันของ NASA</h1>
+        <button onclick="fetchAPOD()">
+            <i class="fas fa-satellite"></i> ดึงภาพและข้อมูล
+        </button>
+        <div id="apod-content">
+            </div>
+    </div>
+
+    <script>
+        const API_KEY = "YOUR_API_KEY"; // <<-- **ใส่คีย์ API ของคุณที่นี่**
+        const apiUrl = `https://api.nasa.gov/planetary/apod?api_key=${API_KEY}`;
+        const apodContent = document.getElementById('apod-content');
+
+        async function fetchAPOD() {
+            // แสดงสถานะกำลังโหลด
+            apodContent.innerHTML = `<div class="loader"></div>`;
+
+            try {
+                // ใช้ axios เพื่อดึงข้อมูลจาก NASA APOD API
+                const response = await axios.get(apiUrl);
+                const data = response.data;
+
+                // ตรวจสอบว่าข้อมูลที่ได้เป็นรูปภาพหรือวิดีโอ
+                let mediaElement;
+                if (data.media_type === "image") {
+                    mediaElement = `<img src="${data.url}" alt="${data.title}" id="apod-image">`;
+                } else if (data.media_type === "video") {
+                    mediaElement = `
+                        <p class="title">ไม่สามารถแสดงวิดีโอได้โดยตรง: ${data.title}</p>
+                        <a href="${data.url}" target="_blank" class="button">ดูวิดีโอที่นี่</a>
+                    `;
+                }
+
+                // สร้าง HTML สำหรับแสดงผล
+                const contentHtml = `
+                    ${mediaElement}
+                    <div class="title">${data.title}</div>
+                    <div class="date">วันที่: ${data.date}</div>
+                    <p class="explanation">${data.explanation}</p>
+                `;
+
+                // แทรก HTML เข้าไปในหน้าเว็บ
+                apodContent.innerHTML = contentHtml;
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการดึงข้อมูล:', error);
+                apodContent.innerHTML = `
+                    <p style="color: #e74c3c;">เกิดข้อผิดพลาดในการดึงข้อมูล. กรุณาลองใหม่อีกครั้ง.</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
